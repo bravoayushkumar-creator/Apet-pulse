@@ -378,7 +378,7 @@
 
   <script src="auth-nav.js"></script>
   <script>
-    const API_BASE = `http://${window.location.hostname}:4000`;
+    const API_BASE = (window.location.port === '3000' || window.location.port === '5500') ? `http://${window.location.hostname}:4000` : '';
 
     function escapeHtml(s) {
       return String(s || '').replace(/[&<>"']/g, m => ({
@@ -464,9 +464,10 @@
       const customUrlWrap = document.getElementById('qrCustomUrlWrap');
       const customUrlInput = document.getElementById('qrCustomBaseUrl');
       const localOrigin = window.location.origin;
-      const lanOrigin = netInfo && netInfo.lanIp ? `${window.location.protocol}//${netInfo.lanIp}:${window.location.port || '3000'}` : '';
+      const isLocalHost = /^(localhost|127\.0\.0\.1|192\.168\.|10\.)/i.test(window.location.hostname);
+      const lanOrigin = isLocalHost && netInfo && netInfo.lanIp ? `${window.location.protocol}//${netInfo.lanIp}:${window.location.port || '3000'}` : '';
       hostSelect.innerHTML = `<option value="vcard">📱 Universal Phone QR (Works Anywhere — Offline / 4G / Campus Wi-Fi)</option>`;
-      hostSelect.innerHTML += `<option value="web:${escapeHtml(localOrigin)}">💻 Web ID Card URL (${escapeHtml(localOrigin)})</option>`;
+      hostSelect.innerHTML += `<option value="web:${escapeHtml(localOrigin)}">${isLocalHost ? '💻' : '🌐'} Web ID Card URL (${escapeHtml(localOrigin)})</option>`;
       if (lanOrigin && !localOrigin.includes(netInfo.lanIp)) {
         hostSelect.innerHTML += `<option value="web:${escapeHtml(lanOrigin)}">📶 Home Wi-Fi Web ID URL (${escapeHtml(lanOrigin)})</option>`;
       }

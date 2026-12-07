@@ -1,6 +1,6 @@
 (() => {
   //const API_BASE = 'http://localhost:4000';
-  const API_BASE = `http://${window.location.hostname}:4000`;
+  const API_BASE = (window.location.port === '3000' || window.location.port === '5500') ? `http://${window.location.hostname}:4000` : '';
 
 
   /* ======================

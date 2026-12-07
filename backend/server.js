@@ -16,9 +16,12 @@ const { Product, Admin, User, Adoption, Notification, Order, Payment, Emergency,
 const { isSmtpConfigured, isTwilioConfigured, sendEmailNotification, notifyAdoptionEvent, notifyEmergencyEvent } = require('./notify');
 
 const app = express();
+const IS_VERCEL = Boolean(process.env.VERCEL);
 const PORT = Number(process.env.PORT || 4000);
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/petpulse';
 const TOKEN_SECRET = process.env.SESSION_SECRET || 'petcare_secret';
+
+if (IS_VERCEL) app.set('trust proxy', 1);
 
 /* ================= MIDDLEWARE ================= */
 
@@ -37,7 +40,7 @@ app.use(session({
   saveUninitialized: false,
   cookie: {
     httpOnly: true,
-    secure: false,
+    secure: IS_VERCEL,
     sameSite: 'lax'
   }
 }));
@@ -50,15 +53,65 @@ const ADOPT_FILE = path.join(__dirname, 'adoptions.json');
 const ORDERS_FILE = path.join(__dirname, 'orders.json');
 const PRODUCTS_FILE = path.join(__dirname, 'products.json');
 
-if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+if (!IS_VERCEL) {
+  try {
+    if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+  } catch (e) {
+    console.warn('Upload dir check skipped:', e.message);
+  }
+}
 
 /* ================= UPLOAD ================= */
 
-const storage = multer.diskStorage({
-  destination: (_, __, cb) => cb(null, UPLOAD_DIR),
-  filename: (_, file, cb) => cb(null, Date.now() + path.extname(file.originalname))
+const storage = IS_VERCEL
+  ? multer.memoryStorage()
+  : multer.diskStorage({
+      destination: (_, __, cb) => cb(null, UPLOAD_DIR),
+      filename: (_, file, cb) => cb(null, Date.now() + path.extname(file.originalname))
+    });
+const upload = multer({ storage, limits: { fileSize: 4 * 1024 * 1024 } });
+
+function uploadedFileToUrl(file) {
+  if (!file) return null;
+  if (file.filename) return `/public/uploads/${file.filename}`;
+  if (file.buffer) {
+    const mime = file.mimetype || 'image/jpeg';
+    return `data:${mime};base64,${file.buffer.toString('base64')}`;
+  }
+  return null;
+}
+
+/* ================= LAZY DB CONNECTION (SERVERLESS + LOCAL) ================= */
+
+let dbInitPromise = null;
+async function ensureDbConnected() {
+  if (mongoose.connection.readyState === 1) return;
+  if (!dbInitPromise) {
+    dbInitPromise = (async () => {
+      await mongoose.connect(MONGO_URI, { serverSelectionTimeoutMS: 8000 });
+      await seedInitialData();
+    })().catch((err) => {
+      dbInitPromise = null;
+      throw err;
+    });
+  }
+  return dbInitPromise;
+}
+
+app.use('/api', async (req, res, next) => {
+  if (req.path === '/health' || req.path === '/pet-tags/qr' || req.path === '/network-info') {
+    return next();
+  }
+  try {
+    await ensureDbConnected();
+    return next();
+  } catch (err) {
+    console.error('Database connection error:', err.message);
+    return res.status(503).json({
+      error: 'Database unavailable. On Vercel, set MONGO_URI (MongoDB Atlas) in Project Settings -> Environment Variables.'
+    });
+  }
 });
-const upload = multer({ storage });
 
 /* ================= AUTH ================= */
 
@@ -257,11 +310,15 @@ function extractPetName(petName, message) {
 
 /* ================= HEALTH ================= */
 
-app.get('/api/health', (_, res) => {
+app.get('/api/health', async (_, res) => {
+  try {
+    await ensureDbConnected();
+  } catch {}
   res.json({
     ok: true,
     database: 'mongodb',
-    connected: mongoose.connection.readyState === 1
+    connected: mongoose.connection.readyState === 1,
+    vercel: IS_VERCEL
   });
 });
 
@@ -285,7 +342,7 @@ app.post('/api/products', requireAdmin, upload.single('image'), async (req, res)
     }
     const price = Number(req.body.price || 0);
     const qty = Number(req.body.qty || 0);
-    const img = req.file ? `/public/uploads/${req.file.filename}` : null;
+    const img = uploadedFileToUrl(req.file);
 
     const created = await Product.create({
       name,
@@ -820,7 +877,11 @@ function saveEnvVars(updates) {
     process.env[k] = updates[k];
   }
 
-  fs.writeFileSync(envPath, updatedLines.join('\n').replace(/\n+$/, '\n'));
+  try {
+    fs.writeFileSync(envPath, updatedLines.join('\n').replace(/\n+$/, '\n'));
+  } catch (e) {
+    console.warn('Could not write .env (read-only environment):', e.message);
+  }
 }
 
 app.get('/api/admin/notification-settings', requireAdmin, (_, res) => {
@@ -1031,7 +1092,7 @@ app.post('/api/emergencies', upload.single('photo'), async (req, res) => {
     const mapLink = (lat !== null && lng !== null && !Number.isNaN(lat) && !Number.isNaN(lng))
       ? `https://www.google.com/maps?q=${lat},${lng}`
       : '';
-    const photo = req.file ? `/public/uploads/${req.file.filename}` : null;
+    const photo = uploadedFileToUrl(req.file);
     const currentUser = getUserFromRequest(req);
 
     const emergency = await Emergency.create({
@@ -1214,7 +1275,7 @@ app.post('/api/pet-tags', requireUser, upload.single('photo'), async (req, res) 
     const rawWa = String(req.body.owner_whatsapp || cleanPhone).trim().replace(/[^\d]/g, '');
     const cleanWa = rawWa.length === 10 ? '91' + rawWa : rawWa;
     const photo = req.file
-      ? `/public/uploads/${req.file.filename}`
+      ? uploadedFileToUrl(req.file)
       : (String(req.body.existing_photo || '').trim() || null);
 
     const tag_code = await generateUniqueTagCode();
@@ -1396,15 +1457,18 @@ app.use('/public', express.static(PUBLIC_DIR));
 /* ================= START ================= */
 
 async function start() {
-  await mongoose.connect(MONGO_URI);
+  await ensureDbConnected();
   console.log(`Connected to MongoDB: ${MONGO_URI}`);
-  await seedInitialData();
   app.listen(PORT, () => {
     console.log(`Server running on http://127.0.0.1:${PORT}`);
   });
 }
 
-start().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+if (require.main === module) {
+  start().catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
+  });
+}
+
+module.exports = app;
