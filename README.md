@@ -8,7 +8,7 @@ Nexoria is a full-stack Pet Care, Adoption, Rescue & Store web application.
 
 ## Features
 - **Available Pets & Provenance (`pets.html`):** 15 pets with shelter origin, rescuer details, and Government Verification (`AWBI` / Municipal) status & filters.
-- **Adoption & Alerts (`adopt.html`):** Adoption inquiry form with live pet provenance preview, MongoDB persistence, WhatsApp alert (`7715071734`), and Email/SMS notification logs.
+- **Adoption & Alerts (`adopt.html`):** Adoption inquiry form with live pet provenance preview, MongoDB persistence, WhatsApp alert (`9554876601`), and Email/SMS notification logs.
 - **Pet Food & Accessories Shop (`petfood.html`, `accessories.html`, `cart.html`, `checkout.html`):** Catalog with real images, favorites, cart, and COD / UPI QR checkout.
 - **24x7 Emergency Animal Rescue (`emergency.html`):** GPS-enabled accident/rescue reporting and WhatsApp helpline alert.
 - **User Account & Digital Collar QR Pet ID (`profile.html`, `pet-id.html`):** Top navbar `My Adoptions & Orders`, offline-ready Universal Phone QR + Web ID Card + printable Wallet/Collar Tag + LOST alert & GPS finder alerts.

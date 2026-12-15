@@ -893,7 +893,7 @@ app.get('/api/admin/notification-settings', requireAdmin, (_, res) => {
       smtpUser: process.env.SMTP_USER || '',
       smtpPassSet: Boolean(process.env.SMTP_PASS),
       adminEmail: process.env.ADMIN_EMAIL || '',
-      adminPhone: process.env.ADMIN_PHONE || '+917715071734',
+      adminPhone: process.env.ADMIN_PHONE || '+919554876601',
       twilioSidSet: Boolean(process.env.TWILIO_ACCOUNT_SID),
       twilioFrom: process.env.TWILIO_FROM || ''
     }

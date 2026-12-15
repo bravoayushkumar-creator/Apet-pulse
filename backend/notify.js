@@ -60,7 +60,7 @@ async function sendEmailNotification({ adoptionId, to, subject, text }) {
           <h3 style="margin-top:0;color:#d9480f;">${String(subject || '').replace(/[<>&]/g, '')}</h3>
           <p style="white-space:pre-line;">${String(text || '').replace(/[<>&]/g, '')}</p>
         </div>
-        <div style="background:#fff7f0;padding:12px 20px;font-size:12px;color:#666;">Nexoria Care &amp; Adoption • Helpline: +91 77150 71734</div>
+        <div style="background:#fff7f0;padding:12px 20px;font-size:12px;color:#666;">Nexoria Care &amp; Adoption • Helpline: +91 95548 76601</div>
       </div>`
     });
 
@@ -218,7 +218,7 @@ async function notifyEmergencyEvent({ emergency, eventType = 'reported' }) {
   const caseLabel = emergency.case_no || 'EMG';
   const mapPart = emergency.map_link ? ` Map: ${emergency.map_link}` : '';
 
-  let reporterMsg = `Nexoria Rescue Alert (${caseLabel}): Your emergency report for ${emergency.animal_type} at "${emergency.location}" is received. Our rescue team has been alerted. Helpline: 7715071734.`;
+  let reporterMsg = `Nexoria Rescue Alert (${caseLabel}): Your emergency report for ${emergency.animal_type} at "${emergency.location}" is received. Our rescue team has been alerted. Helpline: 9554876601.`;
   let adminSubject = `URGENT Pet Rescue [${caseLabel}]: ${emergency.animal_type} (${emergency.severity})`;
   let adminMsg = `URGENT RESCUE ${caseLabel}: ${emergency.animal_type} (${emergency.severity}) at ${emergency.location}. Reporter: ${emergency.reporter_name} (${emergency.reporter_phone}).${mapPart}`;
 
@@ -237,7 +237,7 @@ async function notifyEmergencyEvent({ emergency, eventType = 'reported' }) {
     message: reporterMsg
   });
 
-  const adminPhoneTarget = process.env.ADMIN_PHONE || '+917715071734';
+  const adminPhoneTarget = process.env.ADMIN_PHONE || '+919554876601';
   const adminSmsRes = await sendSmsNotification({
     adoptionId: caseId,
     to: adminPhoneTarget,
