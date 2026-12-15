@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Profile — Pet Pulse</title>
+  <title>My Profile — Nexoria</title>
   <link rel="stylesheet" href="style.css" />
   <style>
     .prof-wrap {
@@ -279,9 +279,9 @@
             </p>
 
             <div style="background:#fff8f2;border:1px solid #ffd5be;border-radius:10px;padding:10px 12px;margin-bottom:12px;">
-              <label for="qrPrefillPet" style="margin-top:0;">⚡ Auto-Fill from Pet Pulse / Adopted Pet (Optional)</label>
+              <label for="qrPrefillPet" style="margin-top:0;">⚡ Auto-Fill from Nexoria / Adopted Pet (Optional)</label>
               <select id="qrPrefillPet">
-                <option value="">-- Enter custom pet or pick a Pet Pulse pet --</option>
+                <option value="">-- Enter custom pet or pick a Nexoria pet --</option>
               </select>
               <label for="qrHostMode" style="margin-top:8px;">📱 QR Scan Mode</label>
               <select id="qrHostMode"></select>
@@ -373,7 +373,7 @@
   </main>
 
   <footer>
-    <p>© 2025 Pet Pulse | Contact: info@petpulse.com</p>
+    <p>© 2025 Nexoria | Contact: info@nexoria.com</p>
   </footer>
 
   <script src="auth-nav.js"></script>
@@ -510,7 +510,7 @@
       petProducts.forEach(p => {
         const opt = document.createElement('option');
         opt.value = `prod:${p.id}`;
-        opt.textContent = `Pet Pulse Pet: ${p.name} (${p.category || ''})`;
+        opt.textContent = `Nexoria Pet: ${p.name} (${p.category || ''})`;
         prefillSelect.appendChild(opt);
       });
 
@@ -549,9 +549,9 @@
       function buildVCardPayload(t) {
         const cleanNum = '+91' + String(t.owner_phone || '').replace(/[^\d]/g, '').slice(-10);
         const waNum = String(t.owner_whatsapp || ('91' + t.owner_phone)).replace(/[^\d]/g, '');
-        const waLink = `https://wa.me/${waNum}?text=${encodeURIComponent(`Hi ${t.owner_name}, I scanned ${t.pet_name}'s Pet Pulse QR (${t.tag_code})!`)}`;
+        const waLink = `https://wa.me/${waNum}?text=${encodeURIComponent(`Hi ${t.owner_name}, I scanned ${t.pet_name}'s Nexoria QR (${t.tag_code})!`)}`;
         const noteParts = [
-          `Pet Pulse ID: ${t.tag_code}`,
+          `Nexoria ID: ${t.tag_code}`,
           `Pet: ${t.pet_name}${t.species_breed ? ' (' + t.species_breed + ')' : ''}`,
           `Allergies: ${t.allergies || 'None'}`,
           t.medical_notes ? `Medical: ${t.medical_notes}` : '',
@@ -564,7 +564,7 @@
           'VERSION:3.0',
           `FN:${t.pet_name} (Owner: ${t.owner_name})`,
           `N:${t.owner_name};${t.pet_name};;;`,
-          `ORG:Pet Pulse Collar ID ${t.tag_code}`,
+          `ORG:Nexoria Collar ID ${t.tag_code}`,
           `TITLE:Allergies: ${t.allergies || 'None'}`,
           `TEL;TYPE=CELL:${cleanNum}`,
           `URL:${waLink}`,
@@ -618,7 +618,7 @@
               <button onclick="window.close()" style="padding:10px 16px;background:#eee;color:#333;border:none;border-radius:8px;font-weight:700;cursor:pointer;">Close</button>
             </div>
             <div class="wallet-card">
-              <div class="wc-head"><span>🐾 PET PULSE — DIGITAL PET ID</span><span>${escapeHtml(t.tag_code)}</span></div>
+              <div class="wc-head"><span>🐾 NEXORIA — DIGITAL PET ID</span><span>${escapeHtml(t.tag_code)}</span></div>
               <div class="wc-body">
                 ${photoUrl ? `<img class="wc-photo" src="${escapeHtml(photoUrl)}" alt="">` : ''}
                 <div style="flex:1;font-size:13px;line-height:1.55;">
@@ -812,7 +812,7 @@
             ${hasSrc ? `<div style="font-size:12px;margin-top:6px;padding:8px 10px;border-radius:8px;background:#fff8f2;border:1px solid #f0e2d8;color:#333;">
               ${vBadge}
               <div style="margin-top:4px;"><strong>📍 From:</strong> ${escapeHtml(src.shelter_name || 'Shelter')}${src.rescue_origin ? ' — ' + escapeHtml(src.rescue_origin) : ''}</div>
-              <div><strong>🤝 Through:</strong> ${escapeHtml(src.rescued_through || 'Pet Pulse Rescue')}</div>
+              <div><strong>🤝 Through:</strong> ${escapeHtml(src.rescued_through || 'Nexoria Rescue')}</div>
               ${src.govt_authority ? `<div><strong>🏛️ Authority:</strong> ${escapeHtml(src.govt_authority)}</div>` : ''}
             </div>` : ''}
           </div>`;

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pet Collar QR ID Card — Pet Pulse</title>
+  <title>Pet Collar QR ID Card — Nexoria</title>
   <link rel="stylesheet" href="style.css" />
   <style>
     .id-shell {
@@ -194,9 +194,9 @@
   <main class="id-shell">
     <div id="lookupBox" class="lookup-box" style="display:none;">
       <h2 style="margin:0 0 8px;color:#d9480f;">Scan or Enter Pet Tag ID</h2>
-      <p style="margin:0 0 14px;color:#666;font-size:14px;">Enter the code printed on the pet's collar tag (example: <code>PP-TAG-123456</code>).</p>
+      <p style="margin:0 0 14px;color:#666;font-size:14px;">Enter the code printed on the pet's collar tag (example: <code>NX-TAG-123456</code>).</p>
       <form id="lookupForm" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-        <input id="lookupInput" type="text" placeholder="PP-TAG-XXXXXX" required style="flex:1;min-width:180px;padding:10px 12px;border-radius:8px;border:1px solid #d8cfc8;" />
+        <input id="lookupInput" type="text" placeholder="NX-TAG-XXXXXX" required style="flex:1;min-width:180px;padding:10px 12px;border-radius:8px;border:1px solid #d8cfc8;" />
         <button type="submit" style="padding:10px 18px;border-radius:8px;border:none;background:#ff7f50;color:#fff;font-weight:700;cursor:pointer;">Open Pet ID</button>
       </form>
     </div>
@@ -207,7 +207,7 @@
   </main>
 
   <footer>
-    <p>© 2025 Pet Pulse | Emergency Helpline: 7715071734</p>
+    <p>© 2025 Nexoria | Emergency Helpline: 7715071734</p>
   </footer>
 
   <script>
@@ -265,7 +265,7 @@
         const imgSrc = t.photo ? (t.photo.startsWith('http') ? t.photo : API_BASE + t.photo) : '';
         const callHref = `tel:+91${String(t.owner_phone || '').replace(/[^\d]/g, '').slice(-10)}`;
         const waDigits = String(t.owner_whatsapp || ('91' + t.owner_phone)).replace(/[^\d]/g, '');
-        const waText = encodeURIComponent(`Hi ${t.owner_name}! I just scanned ${t.pet_name}'s Pet Pulse QR Collar ID (${t.tag_code}). Your pet is with me right now — please call/reply!`);
+        const waText = encodeURIComponent(`Hi ${t.owner_name}! I just scanned ${t.pet_name}'s Nexoria QR Collar ID (${t.tag_code}). Your pet is with me right now — please call/reply!`);
         const waHref = `https://wa.me/${waDigits}?text=${waText}`;
 
         cardHost.innerHTML = `
@@ -385,7 +385,7 @@
             }
           } catch {
             msgEl.style.color = '#c92a2a';
-            msgEl.textContent = 'Could not reach Pet Pulse server.';
+            msgEl.textContent = 'Could not reach Nexoria server.';
           } finally {
             btn.disabled = false;
             btn.textContent = 'Send Location Alert to Owner';

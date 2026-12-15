@@ -100,7 +100,7 @@
         ${imgSrc ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.name)}" style="width:100%;height:240px;object-fit:cover;border-radius:10px;margin-bottom:12px;">` : ''}
         <h3 style="margin:0 0 6px">${escapeHtml(p.name)}</h3>
         <div style="color:#666;font-size:14px;margin-bottom:8px">${escapeHtml(p.category || p.type || '')}</div>
-        <p style="margin:0 0 12px;line-height:1.45">${escapeHtml(p.description || 'Quality pet care item from Pet Pulse.')}</p>
+        <p style="margin:0 0 12px;line-height:1.45">${escapeHtml(p.description || 'Quality pet care item from Nexoria.')}</p>
         <div style="font-size:18px;font-weight:900;margin-bottom:14px">${fmtRupee(p.price)}</div>
         <div style="display:flex;gap:10px;justify-content:flex-end;">
           <button type="button" id="pvClose" style="padding:8px 14px;border-radius:8px;background:#eee;color:#222;border:none;cursor:pointer;font-weight:600">Close</button>
@@ -237,7 +237,7 @@
         <div>
           <h3 style="margin:0 0 8px;color:#d9480f;">${escapeHtml(data.title||'Adopt')}</h3>
           <p style="color:#555;line-height:1.5;font-size:15px;">${escapeHtml(data.quote||'')}</p>
-          <p style="color:#777;font-size:13px;margin-top:8px;">Vaccinated, vet-checked, and ready to meet their loving family on Pet Pulse.</p>
+          <p style="color:#777;font-size:13px;margin-top:8px;">Vaccinated, vet-checked, and ready to meet their loving family on Nexoria.</p>
         </div>
         <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
           <a href="pets.html" style="padding:9px 14px;border-radius:8px;background:#fff4ec;color:#d9480f;border:1px solid #ffd5be;text-decoration:none;font-weight:700;">Browse All Pets</a>

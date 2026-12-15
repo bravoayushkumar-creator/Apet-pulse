@@ -1,8 +1,8 @@
 {
-  "name": "apet-pulse",
+  "name": "nexoria",
   "version": "1.0.0",
   "private": true,
-  "description": "Pet Pulse - Pet Adoption, Rescue, Store & Digital Collar QR Platform",
+  "description": "Nexoria - Pet Adoption, Rescue, Store & Digital Collar QR Platform",
   "scripts": {
     "start": "node backend/server.js"
   },

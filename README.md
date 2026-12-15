@@ -1,6 +1,6 @@
-# Pet Pulse 🐾
+# Nexoria 🐾
 
-Pet Pulse is a full-stack Pet Care, Adoption, Rescue & Store web application.
+Nexoria is a full-stack Pet Care, Adoption, Rescue & Store web application.
 
 ## Tech Stack
 - **Frontend:** HTML, CSS, JavaScript (`index.html`, `pets.html`, `adopt.html`, `petfood.html`, `accessories.html`, `emergency.html`, `profile.html`, `pet-id.html`, `admin.html`, `login.html`, `cart.html`, `checkout.html`)

@@ -50,17 +50,17 @@ async function sendEmailNotification({ adoptionId, to, subject, text }) {
     });
 
     await transporter.sendMail({
-      from: `"Pet Pulse" <${process.env.SMTP_USER}>`,
+      from: `"Nexoria" <${process.env.SMTP_USER}>`,
       to,
       subject,
       text,
       html: `<div style="font-family:Segoe UI,Arial,sans-serif;max-width:560px;margin:0 auto;border:1px solid #f0e2d8;border-radius:12px;overflow:hidden;">
-        <div style="background:#ff7a33;color:#fff;padding:16px 20px;font-size:20px;font-weight:700;">🐾 Pet Pulse</div>
+        <div style="background:#ff7a33;color:#fff;padding:16px 20px;font-size:20px;font-weight:700;">🐾 Nexoria</div>
         <div style="padding:20px;color:#222;line-height:1.6;">
           <h3 style="margin-top:0;color:#d9480f;">${String(subject || '').replace(/[<>&]/g, '')}</h3>
           <p style="white-space:pre-line;">${String(text || '').replace(/[<>&]/g, '')}</p>
         </div>
-        <div style="background:#fff7f0;padding:12px 20px;font-size:12px;color:#666;">Pet Pulse Care &amp; Adoption • Helpline: +91 77150 71734</div>
+        <div style="background:#fff7f0;padding:12px 20px;font-size:12px;color:#666;">Nexoria Care &amp; Adoption • Helpline: +91 77150 71734</div>
       </div>`
     });
 
@@ -160,19 +160,19 @@ async function notifyAdoptionEvent({ adoption, eventType = 'submitted' }) {
   const petLabel = adoption.pet_name || 'your selected pet';
   const src = adoption.pet_source || {};
   const sourceNote = src.rescue_origin
-    ? `\nSource: ${src.shelter_name ? src.shelter_name + ', ' : ''}${src.rescue_origin} (Through: ${src.rescued_through || 'Pet Pulse Rescue'}) • Govt Verification: ${src.govt_verified ? `Verified (${src.govt_authority}${src.govt_reg_no ? ' • ' + src.govt_reg_no : ''})` : 'Not Govt Verified'}`
+    ? `\nSource: ${src.shelter_name ? src.shelter_name + ', ' : ''}${src.rescue_origin} (Through: ${src.rescued_through || 'Nexoria Rescue'}) • Govt Verification: ${src.govt_verified ? `Verified (${src.govt_authority}${src.govt_reg_no ? ' • ' + src.govt_reg_no : ''})` : 'Not Govt Verified'}`
     : '';
 
-  let subject = `Pet Pulse: Adoption Request Received for ${petLabel}`;
-  let userText = `Hi ${adoption.name}, thank you for submitting a pet adoption request for ${petLabel} on Pet Pulse! Our team will contact you soon on ${adoption.phone}.${sourceNote}`;
+  let subject = `Nexoria: Adoption Request Received for ${petLabel}`;
+  let userText = `Hi ${adoption.name}, thank you for submitting a pet adoption request for ${petLabel} on Nexoria! Our team will contact you soon on ${adoption.phone}.${sourceNote}`;
   let adminText = `New Pet Adoption Alert: ${adoption.name} (${adoption.phone}${adoption.email ? ', ' + adoption.email : ''}) has requested to adopt ${petLabel}.${sourceNote}`;
 
   if (eventType === 'approved') {
-    subject = `Pet Pulse: Congratulations! Adoption Confirmed for ${petLabel}`;
-    userText = `Congratulations ${adoption.name}! Your adoption for ${petLabel} has been confirmed on Pet Pulse. We will reach out on ${adoption.phone} with next steps.${sourceNote}`;
+    subject = `Nexoria: Congratulations! Adoption Confirmed for ${petLabel}`;
+    userText = `Congratulations ${adoption.name}! Your adoption for ${petLabel} has been confirmed on Nexoria. We will reach out on ${adoption.phone} with next steps.${sourceNote}`;
     adminText = `Adoption Confirmed: ${adoption.name} (${adoption.phone}) has adopted ${petLabel}.${sourceNote}`;
   } else if (eventType === 'rejected') {
-    subject = `Pet Pulse: Update on Adoption Request for ${petLabel}`;
+    subject = `Nexoria: Update on Adoption Request for ${petLabel}`;
     userText = `Hi ${adoption.name}, thank you for your interest in ${petLabel}. Unfortunately this adoption request could not be approved right now.`;
     adminText = `Adoption Updated: Request by ${adoption.name} for ${petLabel} marked as rejected.`;
   }
@@ -218,16 +218,16 @@ async function notifyEmergencyEvent({ emergency, eventType = 'reported' }) {
   const caseLabel = emergency.case_no || 'EMG';
   const mapPart = emergency.map_link ? ` Map: ${emergency.map_link}` : '';
 
-  let reporterMsg = `Pet Pulse Rescue Alert (${caseLabel}): Your emergency report for ${emergency.animal_type} at "${emergency.location}" is received. Our rescue team has been alerted. Helpline: 7715071734.`;
+  let reporterMsg = `Nexoria Rescue Alert (${caseLabel}): Your emergency report for ${emergency.animal_type} at "${emergency.location}" is received. Our rescue team has been alerted. Helpline: 7715071734.`;
   let adminSubject = `URGENT Pet Rescue [${caseLabel}]: ${emergency.animal_type} (${emergency.severity})`;
   let adminMsg = `URGENT RESCUE ${caseLabel}: ${emergency.animal_type} (${emergency.severity}) at ${emergency.location}. Reporter: ${emergency.reporter_name} (${emergency.reporter_phone}).${mapPart}`;
 
   if (eventType === 'team_dispatched') {
-    const team = emergency.assigned_team || 'Pet Pulse Rescue Team';
-    reporterMsg = `Pet Pulse Update (${caseLabel}): ${team} has been dispatched to "${emergency.location}" for the ${emergency.animal_type}. Stay reachable on ${emergency.reporter_phone}.`;
+    const team = emergency.assigned_team || 'Nexoria Rescue Team';
+    reporterMsg = `Nexoria Update (${caseLabel}): ${team} has been dispatched to "${emergency.location}" for the ${emergency.animal_type}. Stay reachable on ${emergency.reporter_phone}.`;
     adminMsg = `Rescue Dispatched (${caseLabel}): ${team} assigned for ${emergency.animal_type} at ${emergency.location}.`;
   } else if (eventType === 'rescued' || eventType === 'treated') {
-    reporterMsg = `Pet Pulse Good News (${caseLabel}): The ${emergency.animal_type} has been ${eventType}! Thank you ${emergency.reporter_name} for saving a life.`;
+    reporterMsg = `Nexoria Good News (${caseLabel}): The ${emergency.animal_type} has been ${eventType}! Thank you ${emergency.reporter_name} for saving a life.`;
     adminMsg = `Rescue Update (${caseLabel}): Marked as ${eventType}.`;
   }
 

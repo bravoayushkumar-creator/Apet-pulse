@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Available Pets — Pet Pulse</title>
+  <title>Available Pets — Nexoria</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -44,7 +44,7 @@
 </section>
 
 <footer>
-  <p>© 2025 Pet Pulse | Contact: info@petpulse.com</p>
+  <p>© 2025 Nexoria | Contact: info@nexoria.com</p>
 </footer>
 
 <script>
@@ -111,8 +111,8 @@ function openPetModal(pet, imgSrc) {
 
       <div class="provenance-box" style="color:#222;background:#fff8f2;">
         <div style="font-weight:800;color:#d9480f;margin-bottom:6px;">📋 Origin, Rescue &amp; Government Verification</div>
-        <div><strong>📍 Came From (Kaha se aaya):</strong> ${escapeHtml(pet.shelter_name || "Pet Pulse Partner Shelter")}${pet.rescue_origin ? " — " + escapeHtml(pet.rescue_origin) : ""}</div>
-        <div style="margin-top:4px;"><strong>🤝 Brought Through (Kiske through):</strong> ${escapeHtml(pet.rescued_through || "Pet Pulse Rescue Team")}</div>
+        <div><strong>📍 Came From (Kaha se aaya):</strong> ${escapeHtml(pet.shelter_name || "Nexoria Partner Shelter")}${pet.rescue_origin ? " — " + escapeHtml(pet.rescue_origin) : ""}</div>
+        <div style="margin-top:4px;"><strong>🤝 Brought Through (Kiske through):</strong> ${escapeHtml(pet.rescued_through || "Nexoria Rescue Team")}</div>
         ${pet.intake_channel || pet.intake_date ? `<div style="margin-top:4px;"><strong>📥 Intake:</strong> ${escapeHtml(pet.intake_channel || "Rescue Intake")}${pet.intake_date ? " • " + escapeHtml(pet.intake_date) : ""}</div>` : ""}
         <div style="margin-top:6px;padding-top:6px;border-top:1px dashed #efcbb5;">
           <strong>🏛️ Govt Status:</strong>
@@ -188,7 +188,7 @@ function renderPets() {
       </div>
       <div class="pet-origin-mini">
         <div><strong>📍 From:</strong> ${escapeHtml(pet.rescue_origin || pet.shelter_name || "Partner Shelter")}</div>
-        <div><strong>🤝 Through:</strong> ${escapeHtml(pet.rescued_through || "Pet Pulse Rescue")}</div>
+        <div><strong>🤝 Through:</strong> ${escapeHtml(pet.rescued_through || "Nexoria Rescue")}</div>
       </div>
       <div style="display:flex;gap:6px;margin-top:6px;">
         <button type="button" class="view-pet-btn" style="flex:1;padding:8px;border-radius:8px;border:1px solid #ff7f50;background:#fff;color:#ff7f50;font-weight:700;cursor:pointer;">Details</button>
