@@ -1,29 +1,30 @@
-# Nexoria 🐾 — Pet Care, Verified Adoption, Rescue & Digital Collar QR Platform
+# Pet Pulse 🐾 — Pet Care, Verified Adoption, Rescue & Digital Collar QR Platform
 
-**Nexoria** is a full-stack web application designed to solve real-world problems in pet adoption, animal welfare transparency, emergency street-animal rescue, pet nutrition/accessories shopping, and lost-pet recovery using scannable **Digital QR Collar ID Cards**.
+**Pet Pulse** is a full-stack web application designed to solve real-world problems in pet adoption, animal welfare transparency, emergency street-animal rescue, pet nutrition/accessories shopping, and lost-pet recovery using scannable **Digital QR Collar ID Cards**.
 
-- **Maintainer / Contact:** SONIYA YADAV
-- **Email:** `ysoniya680@gmail.com`
-- **24×7 Helpline / WhatsApp:** `+91 95548 76601` (`9554876601`)
-- **UPI Payment Support:** `ysoniya680@okaxis`
+- **Maintainer / Contact:** Ayush Kumar
+- **Email:** `bravoayushkumar@gmail.com`
+- **24×7 Helpline / WhatsApp:** `+91 77150 71734` (`7715071734`)
+- **UPI Payment Support:** `8603086001@ptaxis`
+- **Project Presentation (14 Slides):** [View PDF](./ppt/Pet_Pulse_Presentation.pdf) | [Download PPTX](./ppt/Pet_Pulse_Presentation.pptx)
 
 ---
 
 ## 🌟 Uniqueness of the Project
 
 1. **Transparent Rescue Provenance & Government Verification (`pets.html`, `adopt.html`):**
-   - Unlike generic adoption listings that only show a photo and breed, every pet in Nexoria includes full provenance metadata: **where the pet came from** (`shelter_name`, `rescue_origin`), **who rescued/transferred it** (`rescued_through`, `intake_channel`, `intake_date`), and **whether it is Government Verified** (`govt_verified`, `govt_authority` such as AWBI / Municipal Veterinary Dept / State Wildlife Registry, and `govt_reg_no`) along with health/microchip info.
+   - Unlike generic adoption listings that only show a photo and breed, every pet in Pet Pulse includes full provenance metadata: **where the pet came from** (`shelter_name`, `rescue_origin`), **who rescued/transferred it** (`rescued_through`, `intake_channel`, `intake_date`), and **whether it is Government Verified** (`govt_verified`, `govt_authority` such as AWBI / Municipal Veterinary Dept / State Wildlife Registry, and `govt_reg_no`) along with health/microchip info.
    - Adopters can filter specifically by **Govt Verified** or **Not Govt Verified** and preview provenance before submitting an adoption inquiry.
 
 2. **Offline-First & Web-Enabled Digital Collar QR Pet ID Tag Generator (`profile.html`, `pet-id.html`):**
    - Solves the real-life crisis of lost pets whose finders don't know the owner's contact or the pet's allergies/medical needs.
-   - Generates **printable Wallet & Cutout Collar QR ID Cards** (`NX-TAG-XXXXXX`) locally via the `qrcode` library (no third-party QR API dependency).
+   - Generates **printable Wallet & Cutout Collar QR ID Cards** (`PP-TAG-XXXXXX`) locally via the `qrcode` library (no third-party QR API dependency).
    - Supports **Universal Phone QR (vCard 3.0)** that works **100% offline** on any Android/iPhone camera (even on mobile data or restricted campus Wi-Fi) with **1-tap Call**, **WhatsApp link**, **Allergies**, **Govt Reg No.**, and **Microchip ID**, plus an interactive **Web ID Card (`pet-id.html`)** with a **🚨 LOST Pet Alert banner** and **GPS Finder Location Alert**.
 
 3. **24×7 Emergency Animal Accident & Rescue Module (`emergency.html`):**
-   - Enables citizens to report injured/stray animals in seconds with **Browser GPS coordinates** (converted into a clickable Google Maps link), severity tagging, photo upload, MongoDB persistence, live public rescue feed, and instant **WhatsApp Helpline (`+91 95548 76601`)** escalation.
+   - Enables citizens to report injured/stray animals in seconds with **Browser GPS coordinates** (converted into a clickable Google Maps link), severity tagging, photo upload, MongoDB persistence, live public rescue feed, and instant **WhatsApp Helpline (`+91 77150 71734`)** escalation.
 
-4. **End-to-End Automated Notifications Audit Log (`notify.js`, `admin.html`):**
+4. **End-to-End Automated Notifications Audit Log (`backend/notify.js`, `admin.html`):**
    - Tracks Email (Nodemailer SMTP) and SMS (Twilio API or local DB fallback log) notifications on adoption submissions, status approvals/rejections, emergency dispatches, and QR tag scan alerts.
 
 5. **Dual-Mode Architecture (1-Click Localhost + Vercel Serverless Ready):**
@@ -72,9 +73,10 @@
 | `emergency.html` | 24×7 accident & stray rescue reporting with GPS attachment, photo upload, Helpline Call/WhatsApp & live rescue feed |
 | `profile.html` | User dashboard with **My Adoptions & Orders**, **Digital Collar QR ID Generator**, and **Saved Favorites** |
 | `pet-id.html` | Public mobile-first scanned Pet Collar ID card with LOST alert banner, 1-tap Call/WhatsApp, allergies & GPS finder alert |
-| `cart.html` & `checkout.html` | Shopping cart, Cash on Delivery (COD), and Soniya Yadav UPI QR (`ysoniya680@okaxis`) checkout |
+| `cart.html` & `checkout.html` | Shopping cart, Cash on Delivery (COD), and Ayush Kumar UPI QR (`8603086001@ptaxis`) checkout |
 | `login.html` | User Sign In / Sign Up portal |
 | `admin.html` | Protected Admin Panel for managing adoptions, pets/products provenance, orders, emergencies & notification settings |
+| `ppt/` | Project Presentation slides in [PDF](./ppt/Pet_Pulse_Presentation.pdf) and [PPTX](./ppt/Pet_Pulse_Presentation.pptx) formats |
 
 ---
 

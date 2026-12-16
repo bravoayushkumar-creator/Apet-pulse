@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Checkout — Nexoria</title>
+  <title>Checkout — Pet Care</title>
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <style>
     :root{
@@ -103,13 +103,13 @@
           <div id="upiArea" style="display:none;">
             <div class="qr-panel" id="qrPanel">
               <div class="qr-svg" id="qrSvgContainer">
-                <img src="upi-qr.jpg" alt="SONIYA YADAV UPI QR - ysoniya680@okaxis" />
+                <img src="upi-qr.png" alt="Ayush Kumar UPI QR - 8603086001@ptaxis" />
               </div>
 
               <div style="text-align:center">
-                <div class="muted">Scan to pay SONIYA YADAV via UPI</div>
+                <div class="muted">Scan to pay Ayush Kumar via UPI</div>
                 <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0;">
-                  <span class="upi-id" id="upiIdText">ysoniya680@okaxis</span>
+                  <span class="upi-id" id="upiIdText">8603086001@ptaxis</span>
                   <button type="button" id="copyUpiBtn" style="padding:4px 8px;border-radius:6px;border:1px solid #f0d6c6;background:#fff;color:#d9480f;font-weight:700;font-size:12px;cursor:pointer;">Copy</button>
                 </div>
                 <div class="muted" style="font-size:13px">Amount to pay: <strong id="qrAmount">₹0</strong></div>
@@ -432,12 +432,12 @@
   if(profile.phone){ const el = document.getElementById('phone'); if(el) el.value = profile.phone; }
   if(profile.address){ const el = document.getElementById('address'); if(el) el.value = profile.address; }
 
-  const UPI_ID = 'ysoniya680@okaxis';
+  const UPI_ID = '8603086001@ptaxis';
   if(upiIdText) upiIdText.textContent = UPI_ID;
   const upiDeepLink = document.getElementById('upiDeepLink');
   if(upiDeepLink){
     const amt = Number(totals.total || 0);
-    upiDeepLink.href = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent('SONIYA YADAV')}&am=${amt}&cu=INR`;
+    upiDeepLink.href = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent('Ayush Kumar')}&am=${amt}&cu=INR`;
   }
   const copyUpiBtn = document.getElementById('copyUpiBtn');
   if(copyUpiBtn){

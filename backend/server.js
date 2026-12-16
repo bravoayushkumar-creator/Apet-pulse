@@ -893,7 +893,7 @@ app.get('/api/admin/notification-settings', requireAdmin, (_, res) => {
       smtpUser: process.env.SMTP_USER || '',
       smtpPassSet: Boolean(process.env.SMTP_PASS),
       adminEmail: process.env.ADMIN_EMAIL || '',
-      adminPhone: process.env.ADMIN_PHONE || '+919554876601',
+      adminPhone: process.env.ADMIN_PHONE || '+917715071734',
       twilioSidSet: Boolean(process.env.TWILIO_ACCOUNT_SID),
       twilioFrom: process.env.TWILIO_FROM || ''
     }
@@ -945,8 +945,8 @@ app.post('/api/admin/test-email', requireAdmin, async (req, res) => {
   const result = await sendEmailNotification({
     adoptionId: 'TEST',
     to,
-    subject: 'Nexoria Test Email — Notifications Active!',
-    text: 'Congratulations! Live Gmail/SMTP notifications are now working on your Nexoria app.'
+    subject: 'Pet Pulse Test Email — Notifications Active!',
+    text: 'Congratulations! Live Gmail/SMTP notifications are now working on your Pet Pulse app.'
   });
   if (result.status === 'sent') {
     return res.json({ ok: true, message: `Test email sent to ${to}!` });
@@ -1202,10 +1202,10 @@ function getLanIp() {
 
 async function generateUniqueTagCode() {
   for (let i = 0; i < 6; i++) {
-    const code = `NX-TAG-${Math.floor(100000 + Math.random() * 900000)}`;
+    const code = `PP-TAG-${Math.floor(100000 + Math.random() * 900000)}`;
     if (!(await PetTag.exists({ tag_code: code }))) return code;
   }
-  return `NX-TAG-${Date.now().toString().slice(-6)}`;
+  return `PP-TAG-${Date.now().toString().slice(-6)}`;
 }
 
 app.get('/api/network-info', (_, res) => {
@@ -1438,7 +1438,7 @@ app.post('/api/pet-tags/public/:code/found-alert', async (req, res) => {
       await sendEmailNotification({
         adoptionId: tag.tag_code,
         to: ownerUser.email,
-        subject: `Nexoria QR Alert: ${tag.pet_name} (${tag.tag_code}) was scanned!`,
+        subject: `Pet Pulse QR Alert: ${tag.pet_name} (${tag.tag_code}) was scanned!`,
         text: `Hi ${tag.owner_name}, someone scanned ${tag.pet_name}'s QR Collar Tag (${tag.tag_code}).\nFinder: ${finderName}${finderPhone ? ' (' + finderPhone + ')' : ''}\nLocation: ${locationNote || 'GPS shared'}${mapLink ? '\nMap: ' + mapLink : ''}`
       });
     }
