@@ -5,6 +5,38 @@
       "includeFiles": "backend/*.json"
     }
   },
+  "redirects": [
+    {
+      "source": "/ppt",
+      "destination": "/ppt/Pet_Pulse_Presentation.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/ppt/",
+      "destination": "/ppt/Pet_Pulse_Presentation.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/srs",
+      "destination": "/srs/Pet_Pulse_SRS_Ayush_Kumar.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/srs/",
+      "destination": "/srs/Pet_Pulse_SRS_Ayush_Kumar.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/report",
+      "destination": "/report/Pet_Pulse_Project_Report_Ayush_Kumar.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/report/",
+      "destination": "/report/Pet_Pulse_Project_Report_Ayush_Kumar.pdf",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",

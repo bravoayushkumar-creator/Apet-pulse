@@ -6,7 +6,15 @@
 - **Email:** `bravoayushkumar@gmail.com`
 - **24×7 Helpline / WhatsApp:** `+91 77150 71734` (`7715071734`)
 - **UPI Payment Support:** `8603086001@ptaxis`
-- **Project Presentation (14 Slides):** [View PDF](./ppt/Pet_Pulse_Presentation.pdf) | [Download PPTX](./ppt/Pet_Pulse_Presentation.pptx)
+- **Live Website:** https://apet-pulse-backend.vercel.app
+
+## 📄 Project Documents (1-Click Direct Open in PDF)
+
+| Document | Direct Open in Browser (PDF) | Open on GitHub (PDF) | Editable / Raw File |
+| :--- | :--- | :--- | :--- |
+| **PPT Presentation (14 Slides)** | [Open PPT PDF Directly](https://apet-pulse-backend.vercel.app/ppt) | [View in GitHub](./ppt/Pet_Pulse_Presentation.pdf) | [Download .pptx](./ppt/Pet_Pulse_Presentation.pptx) |
+| **SRS Document (12 Pages)** | [Open SRS PDF Directly](https://apet-pulse-backend.vercel.app/srs) | [View in GitHub](./srs/Pet_Pulse_SRS_Ayush_Kumar.pdf) | [Download .docx](./srs/Pet_Pulse_SRS_Ayush_Kumar.docx) |
+| **Full Project Report (68 Pages)** | [Open Report PDF Directly](https://apet-pulse-backend.vercel.app/report) | [View in GitHub](./report/Pet_Pulse_Project_Report_Ayush_Kumar.pdf) | [Raw PDF Download](https://raw.githubusercontent.com/bravoayushkumar-creator/Apet-pulse/main/report/Pet_Pulse_Project_Report_Ayush_Kumar.pdf) |
 
 ---
 
@@ -76,7 +84,9 @@
 | `cart.html` & `checkout.html` | Shopping cart, Cash on Delivery (COD), and Ayush Kumar UPI QR (`8603086001@ptaxis`) checkout |
 | `login.html` | User Sign In / Sign Up portal |
 | `admin.html` | Protected Admin Panel for managing adoptions, pets/products provenance, orders, emergencies & notification settings |
-| `ppt/` | Project Presentation slides in [PDF](./ppt/Pet_Pulse_Presentation.pdf) and [PPTX](./ppt/Pet_Pulse_Presentation.pptx) formats |
+| `ppt/` | Project Presentation slides (14 slides) in [PDF](https://apet-pulse-backend.vercel.app/ppt) and [PPTX](./ppt/Pet_Pulse_Presentation.pptx) |
+| `srs/` | Software Requirements Specification (12 pages) in [PDF](https://apet-pulse-backend.vercel.app/srs) and [DOCX](./srs/Pet_Pulse_SRS_Ayush_Kumar.docx) |
+| `report/` | Full MCA Project Report (68 pages) in [PDF](https://apet-pulse-backend.vercel.app/report) |
 
 ---
 
